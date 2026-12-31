@@ -45,6 +45,11 @@ export const REPORT_TYPES = {
   VERBAL: "verbal",
 }
 
+/** Designs of the small card. Reports raised before the portrait one carry no value. */
+export const SMALL_CARD_DESIGNS = {
+  PORTRAIT: "portrait",
+}
+
 export const CONTACT_STATUSES = {
   NEW: "NEW",
   READ: "READ",

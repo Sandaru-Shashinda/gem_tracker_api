@@ -1,5 +1,5 @@
 import mongoose from "mongoose"
-import { REPORT_TYPES } from "../constants/index.js"
+import { REPORT_TYPES, SMALL_CARD_DESIGNS } from "../constants/index.js"
 
 /**
  * One row of a custom card: a label and the words printed against it.
@@ -40,6 +40,7 @@ const customFontSizesSchema = new mongoose.Schema(
     treatments: fontSizeField,
     specialNote: fontSizeField,
     statement: fontSizeField,
+    websiteLine: fontSizeField,
   },
   { _id: false },
 )
@@ -86,6 +87,11 @@ const customCardSchema = new mongoose.Schema(
     showWatermark: { type: Boolean, default: true },
     showGemImage: { type: Boolean, default: true },
     showSignature: { type: Boolean, default: true },
+    // Printed by the portrait design only. No defaults, so classic cards stay as they were.
+    reportNumberLine: String,
+    dateLine: String,
+    termsLine: String,
+    websiteLine: String,
     showQr: { type: Boolean, default: true },
     ...customLayoutFields,
   },
@@ -294,6 +300,14 @@ const reportSchema = new mongoose.Schema(
       type: String,
       enum: Object.values(REPORT_TYPES),
       required: true,
+    },
+
+    // Which design the small card prints in; stamped when the report is raised. It has no
+    // default on purpose: a report without one predates the portrait design, and a default
+    // would fill it in on read and redraw certificates that are already issued.
+    smallCardDesign: {
+      type: String,
+      enum: Object.values(SMALL_CARD_DESIGNS),
     },
 
     qrCode: {

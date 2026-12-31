@@ -1,5 +1,5 @@
 import Report from "../models/Report.js"
-import { REPORT_TYPES } from "../constants/index.js"
+import { REPORT_TYPES, SMALL_CARD_DESIGNS } from "../constants/index.js"
 
 export const generateReportId = async () => {
   const now = new Date()
@@ -33,6 +33,7 @@ export const createReportForGem = async (gemId, reportType = REPORT_TYPES.SMALL)
   const report = new Report({
     gemId,
     reportType: type,
+    smallCardDesign: SMALL_CARD_DESIGNS.PORTRAIT,
     reportId,
     issuedDate: new Date(),
   })
